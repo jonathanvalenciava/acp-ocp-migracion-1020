@@ -12,12 +12,14 @@ y la actualización retroactiva de convenios no estándar (ACP y OCP). Se public
 ├── index.html               Inicio
 ├── arquitectura/index.html  Análisis de arquitectura
 ├── plan/index.html          Plan de migración y trabajo
+├── historias/index.html     Historias refinadas y estimadas
 ├── 404.html
 ├── assets/
 │   ├── css/styles.css       Estilos compartidos (modo claro y oscuro)
 │   ├── js/common.js         Tooltips, tema y enlaces a Azure DevOps
 │   ├── js/arquitectura.js   Datos y gráficos del análisis
 │   ├── js/plan.js           Datos y gráficos del plan
+│   ├── js/historias.js      Historias en orden de implementación
 │   └── img/favicon.svg
 ├── robots.txt               Sin indexación
 └── .nojekyll                Publicación sin Jekyll

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historias refinadas · ACP/OCP en 1020</title>
+<meta name="description" content="Historias del plan refinadas y estimadas, para revisarlas antes de cargarlas en el tablero.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a78d6">
+<link rel="icon" href="../assets/img/favicon.svg?v=dd98e9fa86" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/styles.css?v=60fda9679e">
+<script>(function(){var s=localStorage.getItem("acp-theme");document.documentElement.dataset.theme=s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})();</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div id="tip" role="tooltip"></div>
+
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../" aria-label="Inicio"><span class="mark" aria-hidden="true">AO</span>ACP · OCP <span class="muted" style="font-weight:500">/ Migración a 1020</span></a>
+  <nav class="switch">
+    <a href="../arquitectura/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg><span>Análisis de arquitectura</span></a>
+    <a href="../plan/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></svg><span>Plan de migración y trabajo</span></a>
+    <a class="on" href="../historias/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Historias</span></a>
+  </nav>
+  <button class="theme" id="theme" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main id="contenido">
+<header class="hero"><div class="wrap">
+  <span class="badge"><b>Revisión previa al tablero</b>Feature 1299679 · historias refinadas y estimadas · 2026-11-30</span>
+  <h1>Historias del plan: <em>refinamiento y estimación antes de llevarlas a Azure</em></h1>
+  <p class="lead">Cada historia se refina y se estima de forma individual, con criterios en Gherkin y apoyo en el código de los repositorios. Aquí se revisa su contenido antes de cargarla en el tablero. Se muestran en el orden de implementación del plan.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="n" id="kRef">1</div><div class="l">historias refinadas y estimadas</div></div>
+    <div class="kpi"><div class="n" id="kPend"></div><div class="l">pendientes de refinar</div></div>
+    <div class="kpi"><div class="n">3</div><div class="l">puntos propuestos en las refinadas</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">cargadas en el tablero</div></div>
+  </div>
+</div></header>
+
+<section id="historias"><div class="wrap">
+  <div class="sh"><span class="num">01</span><div><h2>Historias en orden de implementación</h2><p class="sub">Despliega una historia para ver su contenido. Las refinadas tienen pestañas de historia, refinamiento y estimación; las demás muestran el alcance del plan hasta que se refinen.</p></div></div>
+  <div class="legend" style="margin-bottom:16px"><span><span class="sw" style="background:var(--new)"></span>Refinada y estimada</span><span><span class="sw" style="background:var(--line)"></span>Pendiente de refinar</span><span><span class="sw" style="background:var(--accent)"></span>Aprobada por el usuario</span><span><span class="sw" style="background:var(--violet)"></span>Cargada en el tablero</span></div>
+  <div class="hfil"><button class="on" data-f="todas">Todas</button><button data-f="ref">Refinadas</button><button data-f="pend">Pendientes</button></div>
+  <div id="hl"></div>
+</div></section>
+
+</main>
+<footer><div class="wrap">Historias del plan de la Feature 1299679 · Fuente: <code>historias/*/</code> de la carpeta del plan · Nada cargado en Azure DevOps todavía.</div></footer>
+
+<script src="../assets/js/common.js?v=2730612cad" defer></script>
+<script src="../assets/js/historias.js?v=84be2291d3" defer></script>
+</body>
+</html>
