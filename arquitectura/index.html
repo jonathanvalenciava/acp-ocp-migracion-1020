@@ -73,7 +73,7 @@
       <li class="p"><b>2</b>El prefijo <code>/autorizaciones/</code> evita el choque del path ACP que se señalaba contra A.</li>
       <li class="p"><b>3</b>Cuota, métricas y acceso por consumidor en el gateway, sin duplicar lógica.</li></ul></div>
     <div class="card"><span class="chip c-acc"><i>i</i>Otras decisiones del artefacto</span><ul class="pc">
-      <li class="p"><b>1</b>Base de paridad: PDN (master de 1018), con backport previo (M-01).</li>
+      <li class="p"><b>1</b>Base de paridad: PDN (master de 1018), con backport previo (1315690).</li>
       <li class="p"><b>2</b>Toggle en el front, no en 1018 y sin fachada. La pre-decisión se queda en 1018.</li>
       <li class="p"><b>3</b>Retroactividad solo en 1020, que sale a PDN después de activar el toggle (M-11).</li></ul></div>
   </div>
@@ -235,7 +235,7 @@
           <li class="p"><b>1</b>Se nombra el proceso, no el componente (lección del discriminador <code>origen</code>): <code>/autorizaciones/</code>.</li>
           <li class="p"><b>2</b>Las rutas de 937-ms no cambian; Autorizaciones recibe el mismo JSON que hoy recibe 1018 en PDN.</li>
           <li class="p"><b>3</b>Nada de <code>if</code> por proceso en los casos de uso: la variación es una política del proceso.</li>
-          <li class="p"><b>4</b>Base de paridad: PDN (master de 1018), después del backport de sus hotfixes (M-01).</li>
+          <li class="p"><b>4</b>Base de paridad: PDN (master de 1018), después del backport de sus hotfixes (1315690).</li>
         </ul>
       </div>
     </div>
@@ -264,7 +264,7 @@
       <li class="c"><b>!</b>Si 1020 no responde los mismos 400 y mensajes, el front deja de distinguir un rechazo de negocio de una falla técnica.</li>
       <li class="c"><b>!</b>1020 no tiene timeouts hacia OHI: un OHI lento afecta a los dos consumidores (M-07).</li></ul></div>
     <div class="card"><h3>Preguntas del 24 nov · estado</h3><ol class="qs">
-      <li>Consumidor de 1018: <b>front de reclamaciones vida</b> (M-09).</li><li>Línea base: <b>PDN (master)</b>, con M-01.</li><li>Retiro de 1018: <b>sí</b>, M-13.</li><li>Reintentos ante 5xx: <i>pendiente</i>, DEC-5.</li><li>1315680: <b>pausar</b>; su diseño pasa a 1315674.</li><li>Fachada en 1018: <b>descartada</b>.</li><li>Pre-decisión: <b>se queda en 1018</b>.</li><li>SURACUPS y PROPIO en ACP: <i>pendiente</i>, DEC-2.</li><li>Clasificación CUM en Autorizaciones: <i>pendiente</i>.</li></ol></div>
+      <li>Consumidor de 1018: <b>front de reclamaciones vida</b> (M-09).</li><li>Línea base: <b>PDN (master)</b>, con 1315690.</li><li>Retiro de 1018: <b>sí</b>, M-13.</li><li>Reintentos ante 5xx: <i>pendiente</i>, DEC-5.</li><li>1315680: <b>pausar</b>; su diseño pasa a 1315674.</li><li>Fachada en 1018: <b>descartada</b>.</li><li>Pre-decisión: <b>se queda en 1018</b>.</li><li>SURACUPS y PROPIO en ACP: <i>pendiente</i>, DEC-2.</li><li>Clasificación CUM en Autorizaciones: <i>pendiente</i>.</li></ol></div>
   </div>
   <a class="next" href="../plan/" style="margin-top:22px">
     <div><div class="muted small" style="font-weight:600">Siguiente</div><div style="font-size:20px;font-weight:750;letter-spacing:-.02em">Plan final: migración por flujo y entidad, 22 → 29 historias</div><div class="muted small">Hoja de ruta por entidad, qué se cierra, cambia y crea, y los puntos de esfuerzo sincronizados con el tablero.</div></div>
