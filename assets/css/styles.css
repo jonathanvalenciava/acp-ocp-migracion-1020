@@ -263,6 +263,7 @@ details.hi{background:var(--surface);border:1px solid var(--line);border-left:4p
 details.hi.ref{border-left-color:var(--new)}
 details.hi.apr{border-left-color:var(--accent)}
 details.hi.car{border-left-color:var(--violet)}
+details.hi.eje{border-left-color:var(--muted)}
 details.hi>summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 details.hi>summary::-webkit-details-marker{display:none}
 details.hi>summary::before{content:"▸";color:var(--muted);transition:transform .15s}

@@ -1,6 +1,6 @@
 /*TABLERO:INICIO*/const TABLERO={"actualizado":"2026-11-30T21:54Z","campo":"Custom.PuntosdeEsfuerzo","historias":{"1315697":{"puntos":2,"estado":"New"},"1320778":{"puntos":5,"estado":"En progreso"},"1315674":{"puntos":5,"estado":"New"},"1320780":{"puntos":3,"estado":"New"},"1315687":{"puntos":3,"estado":"New"},"1320782":{"puntos":3,"estado":"New"},"1315695":{"puntos":3,"estado":"New"},"1315670":{"puntos":1,"estado":"New"},"1320786":{"puntos":1,"estado":"New"},"1315657":{"puntos":2,"estado":"New"},"1320785":{"puntos":null,"estado":"New"},"1315638":{"puntos":null,"estado":"New"},"1315643":{"puntos":null,"estado":"New"},"1315680":{"puntos":5,"estado":"En progreso"},"1320779":{"puntos":5,"estado":"New"},"1315690":{"puntos":3,"estado":"New"},"1315696":{"puntos":3,"estado":"New"},"1320781":{"puntos":3,"estado":"New"},"1320783":{"puntos":3,"estado":"New"},"1315635":{"puntos":null,"estado":"New"},"1320784":{"puntos":null,"estado":"New"},"1323241":{"puntos":null,"estado":"New"}},"propuestas":{"M-01":1315690,"M-OCP-1":null,"M-OCP-2":null,"M-OCP-3":null,"M-OCP-4":null,"M-ACP-1":null,"M-ACP-2":null,"M-ACP-3":null,"M-ACP-4":null,"M-07":null,"M-08":null,"M-09":null,"M-10":null,"M-11":null,"M-12":null,"M-13":null}};/*TABLERO:FIN*/
 const H={
- "1315697":{t:"Análisis de sincronización de ambientes en 1018",c:"1018",e:"chg",f:"F0 · habilitador",d:"Actualiza su CA-04 con la ruta de esta migración y registra la decisión en el CA-05. Su aprobación habilita 1315690."},
+ "1315697":{t:"Análisis de sincronización de ambientes en 1018",c:"1018",e:"chg",f:"F0 · habilitador",d:"Ejecutada: análisis documentado en sus comentarios (11 nov). Sin ajustes en el tablero; el responsable actualiza el estado. Su ruta (develop → quality) ya la siguió el PR 373843."},
  "1315670":{t:"Clasificación del prestador para medicamentos (OCP)",c:"1020",e:"chg",f:"Entrada · OCP",d:"Los dos procesos; va junto con M-OCP-1. Confirmar si se exige CUM en Reclamaciones."},
  "1320786":{t:"Clasificación del prestador para medicamentos (ACP)",c:"1020",e:"chg",f:"Entrada · ACP",d:"Igual que 1315670; va junto con M-ACP-1."},
  "1315674":{t:"Fecha en grupo de prestaciones (OCP)",c:"1020",e:"chg",f:"Grupo · OCP",d:"Retroactividad en los dos procesos. Recibe el diseño de 1315680. El criterio de Reclamaciones espera a M-OCP-2."},
@@ -47,8 +47,8 @@ const PLAN=Object.keys(H).filter(k=>H[k].e!=="del");
 const DECP=new Set(["DEC-1","DEC-2","DEC-4","DEC-5","DEC-6"]);
 const ORD=[
  [["1320778"],[],"Desarrollo y pruebas funcionales listos; faltan commit, push, revisión par y crear la rama de integración de la retroactividad. No se integra en develop (R-16)","prog"],
- [["1315697"],[],"Habilita 1315690"],
- [["1315690"],[],"Lista: el merge ya está en develop (PR 373843) y el PR 368830 en producción; la decisión de 1315697 solo falta registrarla. Deja laboratorio igual a producción, la base de paridad que usan las migraciones","lista"],
+ [["1315697"],[],"Ejecutada: sin ajustes; el responsable actualiza el estado","hecha"],
+ [["1315690"],[],"Lista: el merge ya está en develop (PR 373843) y el PR 368830 en producción; 1315697 ya está ejecutada. Deja laboratorio igual a producción, la base de paridad que usan las migraciones","lista"],
  [["M-OCP-1","1315670"],["DEC-3 resuelta"],"Primera entrada: deja las validaciones 400 que reutiliza ACP"],
  [["M-OCP-2"],["M-OCP-1"],""],
  [["1315674"],["M-OCP-2","1320778"],"Reutiliza la regla de comparación de 1320778"],
@@ -73,7 +73,7 @@ const ORD=[
  [["M-12"],["M-11","HT de retroactividad"],"Integra la rama de la retroactividad en develop y la valida; sale a PDN después de M-11"],
  [["M-13"],["M-11","DEC-6"],"Cuando el toggle esté estable en PDN"]];
 const POS={};ORD.forEach((o,i)=>o[0].forEach(id=>POS[id]=i+1));
-const ESTO={prog:["En progreso","var(--accent)"],lista:["Lista","var(--new)"],esp:["En espera","var(--chg)"],blq:["Bloqueada","var(--del)"]};
+const ESTO={hecha:["Ejecutada","var(--muted)"],prog:["En progreso","var(--accent)"],lista:["Lista","var(--new)"],esp:["En espera","var(--chg)"],blq:["Bloqueada","var(--del)"]};
 const estOrd=o=>o[3]||(o[1].some(d=>DECP.has(d))?"blq":o[1].filter(d=>d!=="DEC-3 resuelta").length?"esp":"lista");
 const depTxt=d=>DECP.has(d)?`<span class="idp del"><i>!</i>${d}</span>`:H[d]?pill(d):`<span class="idp keep">${d}</span>`;
 
