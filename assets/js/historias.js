@@ -11,7 +11,7 @@ const H={
  "1320780":{t:"Fecha en línea de borrador o contrato (ACP)",c:"1020",e:"chg",f:"Línea · ACP",d:"Los dos procesos; espera a M-ACP-4. Actualiza y activa la línea existente."},
  "1315638":{t:"Fecha de inicio del prestador (OCP)",c:"1020",e:"chg",f:"Prestador posterior · OCP",d:"Los dos procesos; espera a que el flujo OCP esté completo (M-OCP-4)."},
  "1320785":{t:"Fecha de inicio del prestador (ACP)",c:"1020",e:"chg",f:"Prestador posterior · ACP",d:"Los dos procesos; espera a M-ACP-4."},
- "1315657":{t:"Campos de creación del prestador OCP",c:"1018",e:"rev",f:"—",d:"Revisar el alcance: trata la creación del prestador (POST /prestador), que no se migra."},
+ "1315657":{t:"Campos de creación del prestador OCP",c:"1018",e:"rev",f:"—",d:"Revisar el alcance: trata la creación del prestador (POST /prestador), que no se migra. Se mantiene solo la referencia; se evaluará más adelante (1 dic)."},
  "1315680":{t:"Fecha en grupo de prestaciones (OCP)",c:"1018",e:"del",w:1,f:"—",d:"Se descarta: ya no se implementa en 1018 (R-19). El work item se reutiliza para una historia de 1020."},
  "1315690-ant":{n:"1315690",t:"Fecha en línea de borrador o contrato (OCP)",c:"1018",e:"del",f:"—",d:"Su contenido sale del plan (la cubre 1315687). El work item se reutilizó el 30 nov para el backport de los hotfixes (antes M-01)."},
  "1315696":{t:"Fecha y valor en manual tarifario (OCP)",c:"1018",e:"del",f:"—",d:"Cerrar; la cubre 1315695."},
@@ -84,7 +84,7 @@ function item(id){
   const docs=r.tabs.map((t,i)=>`<div class="doc"${i?" hidden":""}>${t[1]}</div>`).join("");
   body=`<div class="tabs">${tabs}</div>${docs}`;
  }else body=`<p class="pend">${esc(h.d)}</p><p class="muted small">Se refina y estima cuando llegue su turno.</p>`;
- return `<details class="hi ${rv}" data-rv="${rv}"><summary><span class="idp ${h.e==="rev"?"keep":h.e}">${id}</span><span class="ht">${esc(h.t)}</span><span class="hm">${chips.join("")}</span></summary><div class="hbody">${body}</div></details>`;
+ return `<details id="h-${id}" class="hi ${rv}" data-rv="${rv}"><summary><span class="idp ${h.e==="rev"?"keep":h.e}">${id}</span><span class="ht">${esc(h.t)}</span><span class="hm">${chips.join("")}</span></summary><div class="hbody">${body}</div></details>`;
 }
 function render(f){
  const el=document.getElementById("hl");
@@ -101,3 +101,4 @@ document.querySelectorAll(".hfil button").forEach(b=>b.onclick=()=>{document.que
 const TOT=ORD.reduce((a,o)=>a+o[0].length,0);
 document.getElementById("kPend").textContent=TOT-Object.keys(REF).filter(k=>ORD.some(o=>o[0].includes(k))).length;
 render("todas");
+const abrirHash=()=>{const d=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView({block:"start"})}};abrirHash();addEventListener("hashchange",abrirHash);

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de historias · ACP/OCP en 1020</title>
+<meta name="description" content="Mapa de las historias del plan por proceso y ola: dependencias, trabajo en paralelo y código reutilizable.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a78d6">
+<link rel="icon" href="../assets/img/favicon.svg?v=dd98e9fa86" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/styles.css?v=a3657f0aa3">
+<script>(function(){var s=localStorage.getItem("acp-theme");document.documentElement.dataset.theme=s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})();</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div id="tip" role="tooltip"></div>
+
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../" aria-label="Inicio"><span class="mark" aria-hidden="true">AO</span>ACP · OCP <span class="muted" style="font-weight:500">/ Migración a 1020</span></a>
+  <nav class="switch">
+    <a href="../arquitectura/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg><span>Análisis de arquitectura</span></a>
+    <a href="../plan/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></svg><span>Plan de migración y trabajo</span></a>
+    <a href="../historias/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Historias</span></a>
+    <a class="on" href="../mapa/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 6.9l9.6 4.2M7.2 17.1l9.6-4.2"/></svg><span>Mapa</span></a>
+  </nav>
+  <button class="theme" id="theme" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main id="contenido">
+<header class="hero"><div class="wrap">
+  <span class="badge"><b>Mapa de trabajo</b>Feature 1299679 · dependencias, paralelismo y código reutilizable · 2026-12-01</span>
+  <h1>Mapa de historias: <em>qué se puede trabajar en paralelo y en qué orden</em></h1>
+  <p class="lead">Cada fila es un proceso y cada columna una ola. Una historia queda en la primera ola en la que ya existe todo lo que necesita, así que las historias de una misma ola se pueden trabajar en paralelo si hay capacidad. Las flechas grises son dependencias y las punteadas violeta, código que una historia reutiliza de otra.</p>
+  <div class="kpis k5">
+    <div class="kpi"><div class="n">28</div><div class="l">historias en el mapa</div></div>
+    <div class="kpi"><div class="n" id="kOlas"></div><div class="l">olas de trabajo</div></div>
+    <div class="kpi"><div class="n" id="kPar"></div><div class="l">historias en paralelo en la ola más ancha</div></div>
+    <div class="kpi"><div class="n" id="kCrit"></div><div class="l">puntos en la ruta crítica</div></div>
+    <div class="kpi"><div class="n" id="kPz"></div><div class="l">piezas de código reutilizables</div></div>
+  </div>
+</div></header>
+
+<section id="mapa"><div class="wrap mwide">
+  <div class="sh"><span class="num">01</span><div><h2>Mapa por proceso y ola</h2><p class="sub">Pasa el cursor sobre una historia para ver lo que necesita, lo que habilita y con quién comparte código; haz clic para fijarla. La ruta crítica es la cadena de dependencias con más puntos: marca el plazo mínimo aunque haya más personas.</p></div></div>
+  <div class="mtools">
+    <label><input type="checkbox" id="tDep" checked> <svg viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5H27" stroke="var(--muted)" stroke-width="1.6"/><path d="M23 1L29 5L23 9z" fill="var(--muted)"/></svg>Dependencias</label>
+    <label><input type="checkbox" id="tReu" checked> <svg viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5H27" stroke="var(--violet)" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M23 1L29 5L23 9z" fill="var(--violet)"/></svg>Código reutilizado</label>
+    <label><input type="checkbox" id="tCrit"> Ruta crítica</label>
+    <span style="flex:1"></span><span class="lk"><span class="mfam" style="background:var(--f-o)"></span>OCP</span><span class="lk"><span class="mfam" style="background:var(--f-a)"></span>ACP</span><span class="lk"><span class="mfam" style="background:var(--f-t)"></span>Transversal</span><span class="lk"><span class="mfam" style="background:var(--f-op)"></span>Ambientes, validación y operación</span>
+  </div>
+  <div class="mwrap"><div id="mgrid"></div></div>
+  <div id="mdet" aria-live="polite"></div>
+  <p class="small muted" style="margin-top:10px">Fuera del mapa: <span id="mfuera"></span></p>
+</div></section>
+
+<section id="piezas"><div class="wrap">
+  <div class="sh"><span class="num">02</span><div><h2>Código reutilizable entre historias</h2><p class="sub">Selecciona una pieza para resaltar en el mapa la historia que la crea y las que la reutilizan. Quien implemente una historia que reutiliza debe partir de la pieza ya creada, no reescribirla.</p></div></div>
+  <div class="mpz" id="mpz"></div>
+  <div class="tw" style="margin-top:14px"><table class="t"><thead><tr><th>Pieza</th><th>La crea</th><th>La reutilizan</th></tr></thead><tbody id="tpz"></tbody></table></div>
+</div></section>
+
+<section id="olas"><div class="wrap">
+  <div class="sh"><span class="num">03</span><div><h2>Olas de trabajo</h2><p class="sub">Vista en tabla del mapa. Dentro de una ola no hay dependencias entre historias; las decisiones pendientes solo bloquean los criterios que dependen de ellas.</p></div></div>
+  <div class="tw"><table class="t"><thead><tr><th>Ola</th><th>Historias</th><th>Procesos en paralelo</th><th>Puntos</th><th>Decisiones pendientes</th></tr></thead><tbody id="tolas"></tbody></table></div>
+</div></section>
+
+<section id="decisiones"><div class="wrap">
+  <div class="sh"><span class="num">04</span><div><h2>Decisiones que condicionan historias</h2><p class="sub">Las decisiones de negocio no se toman en el plan: la historia avanza con lo que no depende de ellas y se ajusta cuando haya respuesta.</p></div></div>
+  <div class="tw"><table class="t"><thead><tr><th>Decisión</th><th>Historias</th><th>Alcance</th></tr></thead><tbody id="tdec"></tbody></table></div>
+</div></section>
+
+</main>
+<footer><div class="wrap">Mapa del plan de la Feature 1299679 · Fuente: <code>datos/mapa-dependencias.json</code> y las historias refinadas · Nada cargado en Azure DevOps todavía, salvo 1315690.</div></footer>
+
+<script src="../assets/js/common.js?v=2730612cad" defer></script>
+<script src="../assets/js/mapa.js?v=85e941caee" defer></script>
+</body>
+</html>

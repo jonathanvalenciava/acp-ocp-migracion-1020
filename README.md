@@ -13,6 +13,7 @@ y la actualización retroactiva de convenios no estándar (ACP y OCP). Se public
 ├── arquitectura/index.html  Análisis de arquitectura
 ├── plan/index.html          Plan de migración y trabajo
 ├── historias/index.html     Historias refinadas y estimadas
+├── mapa/index.html          Mapa por proceso y ola: dependencias y código reutilizable
 ├── 404.html
 ├── assets/
 │   ├── css/styles.css       Estilos compartidos (modo claro y oscuro)
@@ -20,6 +21,7 @@ y la actualización retroactiva de convenios no estándar (ACP y OCP). Se public
 │   ├── js/arquitectura.js   Datos y gráficos del análisis
 │   ├── js/plan.js           Datos y gráficos del plan
 │   ├── js/historias.js      Historias en orden de implementación
+│   ├── js/mapa.js           Mapa de dependencias y reutilización
 │   └── img/favicon.svg
 ├── robots.txt               Sin indexación
 └── .nojekyll                Publicación sin Jekyll
