@@ -62,13 +62,13 @@
   </div>
   <table class="t" style="margin-bottom:18px"><thead><tr><th style="width:230px">Proceso</th><th>ACP</th><th>OCP</th><th style="width:250px">Consumidor</th></tr></thead><tbody>
     <tr><td><b>Cuentas Médicas</b><div class="muted small">existentes, sin cambio</div></td><td><code>POST /v1/salud/crear-prestacion-acp</code></td><td><code>POST /v1/salud/crear-convenio</code></td><td>937-ms</td></tr>
-    <tr><td><b>Autorizaciones</b><div class="muted small">nuevas (M-OCP-1 y M-ACP-1)</div></td><td><code>POST /v1/salud/autorizaciones/crear-prestacion-acp</code></td><td><code>POST /v1/salud/autorizaciones/crear-convenio</code></td><td>Front de reclamaciones vida, con el toggle prendido</td></tr>
+    <tr><td><b>Autorizaciones</b><div class="muted small">nuevas (1315635 y 1320784)</div></td><td><code>POST /v1/salud/autorizaciones/crear-prestacion-acp</code></td><td><code>POST /v1/salud/autorizaciones/crear-convenio</code></td><td>Front de reclamaciones vida, con el toggle prendido</td></tr>
   </tbody></table>
   <div class="g3">
     <div class="card"><span class="chip c-new"><i>✓</i>Se conserva del análisis</span><ul class="pc">
       <li class="p"><b>1</b>Un solo constructor de códigos y una sola retroactividad sobre las entidades compartidas.</li>
-      <li class="p"><b>2</b>La regla propia del proceso (D2) como política, sin condicionales en los casos de uso (M-OCP-3).</li>
-      <li class="p"><b>3</b>Reglas por dato (D4, D20) y brechas cerradas para los dos procesos (historias de entrada M-OCP-1 y M-ACP-1).</li></ul></div>
+      <li class="p"><b>2</b>La regla propia del proceso (D2) como política, sin condicionales en los casos de uso (1315696).</li>
+      <li class="p"><b>3</b>Reglas por dato (D4, D20) y brechas cerradas para los dos procesos (historias de entrada 1315635 y 1320784).</li></ul></div>
     <div class="card"><span class="chip c-chg"><i>↻</i>Cambia frente a la recomendación B</span><ul class="pc">
       <li class="p"><b>1</b>El proceso sale de la ruta: sin campo <code>proceso</code> ni enum. El contrato de entrada es el de 1018 en PDN (DEC-3).</li>
       <li class="p"><b>2</b>El prefijo <code>/autorizaciones/</code> evita el choque del path ACP que se señalaba contra A.</li>
@@ -76,7 +76,7 @@
     <div class="card"><span class="chip c-acc"><i>i</i>Otras decisiones del artefacto</span><ul class="pc">
       <li class="p"><b>1</b>Base de paridad: PDN (master de 1018), con backport previo (1315690).</li>
       <li class="p"><b>2</b>Toggle en el front, no en 1018 y sin fachada. La pre-decisión se queda en 1018.</li>
-      <li class="p"><b>3</b>Retroactividad solo en 1020, que sale a PDN después de activar el toggle (M-11).</li></ul></div>
+      <li class="p"><b>3</b>Retroactividad solo en 1020, que sale a PDN después de activar el toggle (1344127).</li></ul></div>
   </div>
   <p class="muted small" style="margin:18px 0 0">Las secciones 01 a 09 se conservan como el análisis que llevó a la decisión; donde algo quedó superado se indica. El plan final (migración por flujo y entidad, 16 historias nuevas y 6 decisiones pendientes) está en la página del plan.</p>
 </div></section>
@@ -161,7 +161,7 @@
   <div class="filters" id="vfil" style="margin-top:22px"></div>
   <table class="t"><thead><tr><th style="width:200px">Validación</th><th>Autorizaciones · 1018</th><th>CM legacy · 937</th><th>CM hoy · 937-ms / 1020</th><th style="width:220px">Tratamiento en 1020</th></tr></thead><tbody id="vtab"></tbody></table>
   <div class="g3" style="margin-top:18px">
-    <div class="card"><span class="chip c-acc"><i>✓</i>Un núcleo común basta</span><p class="muted small" style="margin:10px 0 0">Las validaciones de Autorizaciones son integridad común (se implementa una vez en las historias de entrada), resolución de datos que no llegan (regla por dato, M-ACP-1) o, solo en D2 y quizá D21, reglas propias del proceso para la política (M-OCP-3). Las rutas por proceso aprobadas las reutilizan sin duplicar lógica.</p></div>
+    <div class="card"><span class="chip c-acc"><i>✓</i>Un núcleo común basta</span><p class="muted small" style="margin:10px 0 0">Las validaciones de Autorizaciones son integridad común (se implementa una vez en las historias de entrada), resolución de datos que no llegan (regla por dato, 1320784) o, solo en D2 y quizá D21, reglas propias del proceso para la política (1315696). Las rutas por proceso aprobadas las reutilizan sin duplicar lógica.</p></div>
     <div class="card"><span class="chip c-chg"><i>!</i>Condición para conmutar</span><p class="muted small" style="margin:10px 0 0">La pre-decisión no viaja con la creación: el front sigue consultando 1018. 1020 debe escribir <code>prestacionACP=S</code> y responder los mismos 400 y mensajes que hoy maneja el front.</p></div>
     <div class="card"><span class="chip c-keep"><i>i</i>Hallazgo lateral en CM</span><p class="muted small" style="margin:10px 0 0">937-ms perdió frente al legacy ERROR-OHI-024 y 030 en RIPS. Además, toma un error de OHI como «no convenida», lo que puede crear ACP/OCP indebidas. Se registra para tratarlo aparte.</p></div>
   </div>
@@ -217,7 +217,7 @@
       <div class="layer"><div class="lt">Entrada · Aut.</div><div class="lc"><span class="pill">POST autorizaciones/crear-prestacion-acp</span><span class="pill">POST autorizaciones/crear-convenio</span><span class="pill">alias manual → definicion</span><span class="pill">201 sin cuerpo</span></div></div>
       <div class="layer"><div class="lt">Validación común</div><div class="lc"><span class="pill">prestador existe · 400</span><span class="pill">manual soportado · 400</span><span class="pill">formato de fecha · 400</span><span class="pill">especialidad CUPS · 400</span><span class="pill">mensajes de 1018</span></div></div>
       <div class="layer"><div class="lt">Por dato</div><div class="lc"><span class="pill">contrato 10-9-1</span><span class="pill">manual referente</span><span class="pill">red del prestador</span><span class="pill">solo si no llegan</span></div></div>
-      <div class="layer var"><div class="lt">Política</div><div class="lc"><span class="pill">política según la ruta</span><span class="pill">hoy: D2 (M-OCP-3)</span><span class="pill">D21 si negocio lo decide</span></div></div>
+      <div class="layer var"><div class="lt">Política</div><div class="lc"><span class="pill">política según la ruta</span><span class="pill">hoy: D2 (1315696)</span><span class="pill">D21 si negocio lo decide</span></div></div>
       <div class="layer core"><div class="lt">Núcleo común</div><div class="lc"><span class="pill">códigos</span><span class="pill">decisión de manual</span><span class="pill">grupo</span><span class="pill">manual tarifario</span><span class="pill">línea de borrador</span><span class="pill">/build</span><span class="pill">idempotencia</span><span class="pill">retroactividad</span></div></div>
       <div class="layer"><div class="lt">Salida</div><div class="lc"><span class="pill">OHI</span><span class="pill">timeouts y límite por proceso</span><span class="pill">proceso y consumidor en logs</span><span class="pill">400 en validaciones</span></div></div>
     </div>
@@ -263,9 +263,9 @@
       <li class="c"><b>!</b>Doble escritura mientras el consumidor siga en 1018: no desarrollar retroactividad en 1018 y conmutar de forma atómica.</li>
       <li class="c"><b>!</b>La marca <code>prestacionACP=S</code> la usa el front vía 1018; 1020 debe seguir escribiéndola.</li>
       <li class="c"><b>!</b>Si 1020 no responde los mismos 400 y mensajes, el front deja de distinguir un rechazo de negocio de una falla técnica.</li>
-      <li class="c"><b>!</b>1020 no tiene timeouts hacia OHI: un OHI lento afecta a los dos consumidores (M-07).</li></ul></div>
+      <li class="c"><b>!</b>1020 no tiene timeouts hacia OHI: un OHI lento afecta a los dos consumidores (1344123).</li></ul></div>
     <div class="card"><h3>Preguntas del 24 nov · estado</h3><ol class="qs">
-      <li>Consumidor de 1018: <b>front de reclamaciones vida</b> (M-09).</li><li>Línea base: <b>PDN (master)</b>, con 1315690.</li><li>Retiro de 1018: <b>sí</b>, M-13.</li><li>Reintentos ante 5xx: <i>pendiente</i>, DEC-5.</li><li>1315680: <b>pausar</b>; su diseño pasa a 1315674.</li><li>Fachada en 1018: <b>descartada</b>.</li><li>Pre-decisión: <b>se queda en 1018</b>.</li><li>SURACUPS y PROPIO en ACP: <i>pendiente</i>, DEC-2.</li><li>Clasificación CUM en Autorizaciones: <i>pendiente</i>.</li></ol></div>
+      <li>Consumidor de 1018: <b>front de reclamaciones vida</b> (1344125).</li><li>Línea base: <b>PDN (master)</b>, con 1315690.</li><li>Retiro de 1018: <b>sí</b>, 1344129.</li><li>Reintentos ante 5xx: <i>pendiente</i>, DEC-5.</li><li>1315680: <b>pausar</b>; su diseño pasa a 1315674.</li><li>Fachada en 1018: <b>descartada</b>.</li><li>Pre-decisión: <b>se queda en 1018</b>.</li><li>SURACUPS y PROPIO en ACP: <i>pendiente</i>, DEC-2.</li><li>Clasificación CUM en Autorizaciones: <i>pendiente</i>.</li></ol></div>
   </div>
   <a class="next" href="../plan/" style="margin-top:22px">
     <div><div class="muted small" style="font-weight:600">Siguiente</div><div style="font-size:20px;font-weight:750;letter-spacing:-.02em">Plan final: migración por flujo y entidad, 22 → 29 historias</div><div class="muted small">Hoja de ruta por entidad, qué se cierra, cambia y crea, y los puntos de esfuerzo sincronizados con el tablero.</div></div>
@@ -276,7 +276,7 @@
 </main>
 <footer><div class="wrap">Estrategia aprobada el 25 nov 2026 · No se modificó ninguna historia en Azure DevOps · Fuente: <code>analisis-arquitectura.md</code> e <code>insumos/</code></div></footer>
 
-<script src="../assets/js/common.js?v=2730612cad" defer></script>
-<script src="../assets/js/arquitectura.js?v=a5cef2d835" defer></script>
+<script src="../assets/js/common.js?v=ef71f831d7" defer></script>
+<script src="../assets/js/arquitectura.js?v=b427ffd8a9" defer></script>
 </body>
 </html>
